@@ -1,0 +1,7 @@
+{"total": 2, "offset": 0, "next": 2, "data": [
+  {"paperId": "abc123", "title": "Maize yield prediction with remote sensing", "abstract": "We predict maize yield.",
+   "year": 2022, "authors": [{"authorId": "1", "name": "A. Kiprono"}], "externalIds": {"DOI": "10.3390/RS14010001", "CorpusId": 1},
+   "openAccessPdf": {"url": "https://www.mdpi.com/x.pdf", "status": "GOLD", "license": "CCBY"},
+   "url": "https://www.semanticscholar.org/paper/abc123", "venue": "Remote Sensing", "publicationTypes": ["JournalArticle"]},
+  {"paperId": "def456", "title": null, "year": 2020}
+]}

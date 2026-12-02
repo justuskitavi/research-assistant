@@ -1,0 +1,7 @@
+{"totalHits": 1, "results": [
+  {"id": 991, "title": "Soil fertility management in Embu", "authors": [{"name": "Njeri, Ann"}],
+   "abstract": "Soil fertility study.", "yearPublished": 2017, "doi": "10.5555/soil.1",
+   "downloadUrl": "https://core.ac.uk/download/991.pdf", "documentType": "thesis",
+   "dataProviders": [{"id": 4242, "name": "Example Kenyan University Repository"}],
+   "links": [{"type": "display", "url": "https://core.ac.uk/works/991"}], "language": {"code": "en", "name": "English"}}
+]}

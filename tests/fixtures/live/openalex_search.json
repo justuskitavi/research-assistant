@@ -1,0 +1,38 @@
+{
+  "meta": {"count": 2, "per_page": 25, "page": 1, "next_cursor": null},
+  "results": [
+    {
+      "id": "https://openalex.org/W4200000001",
+      "doi": "https://doi.org/10.1016/J.AGSY.2021.103100",
+      "title": "Drought tolerant maize adoption in Kenya",
+      "display_name": "Drought tolerant maize adoption in Kenya",
+      "publication_year": 2021,
+      "type": "article",
+      "language": "en",
+      "authorships": [
+        {"author": {"id": "https://openalex.org/A1", "display_name": "Jane Wambui"},
+         "institutions": [{"id": "https://openalex.org/I1", "display_name": "University of Nairobi", "country_code": "KE"}]},
+        {"author": {"id": "https://openalex.org/A2", "display_name": "Tom Smith"},
+         "institutions": [{"id": "https://openalex.org/I2", "display_name": "Cornell University", "country_code": "US"}]}
+      ],
+      "abstract_inverted_index": {"We": [0], "study": [1], "maize": [2, 5], "adoption": [3], "of": [4]},
+      "primary_location": {"landing_page_url": "https://doi.org/10.1016/j.agsy.2021.103100", "pdf_url": null, "license": null},
+      "best_oa_location": {"landing_page_url": "https://repo.example.org/1", "pdf_url": "https://repo.example.org/1.pdf", "license": "cc-by"},
+      "open_access": {"is_oa": true, "oa_url": "https://repo.example.org/1.pdf"},
+      "keywords": [{"display_name": "Drought tolerance"}]
+    },
+    {
+      "id": "https://openalex.org/W4200000002",
+      "doi": null,
+      "title": "Crop modelling under climate change",
+      "publication_year": 2020,
+      "type": "dissertation",
+      "authorships": [
+        {"author": {"display_name": "Lars Berg"}, "institutions": [{"display_name": "Wageningen University", "country_code": "NL"}]}
+      ],
+      "abstract_inverted_index": null,
+      "primary_location": {"landing_page_url": "https://wur.example/2"},
+      "best_oa_location": null
+    }
+  ]
+}

@@ -1,0 +1,22 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<feed xmlns="http://www.w3.org/2005/Atom" xmlns:opensearch="http://a9.com/-/spec/opensearch/1.1/" xmlns:arxiv="http://arxiv.org/schemas/atom">
+  <title type="html">ArXiv Query</title>
+  <opensearch:totalResults>1</opensearch:totalResults>
+  <opensearch:startIndex>0</opensearch:startIndex>
+  <opensearch:itemsPerPage>10</opensearch:itemsPerPage>
+  <entry>
+    <id>http://arxiv.org/abs/2301.01234v2</id>
+    <updated>2023-02-01T00:00:00Z</updated>
+    <published>2023-01-03T18:00:00Z</published>
+    <title>Deep Learning for Crop Yield
+      Forecasting</title>
+    <summary>  We propose a model for maize yield forecasting.  </summary>
+    <author><name>Amina Odhiambo</name></author>
+    <author><name>Li Wei</name></author>
+    <arxiv:doi>10.48550/arXiv.2301.01234</arxiv:doi>
+    <link href="http://arxiv.org/abs/2301.01234v2" rel="alternate" type="text/html"/>
+    <link title="pdf" href="http://arxiv.org/pdf/2301.01234v2" rel="related" type="application/pdf"/>
+    <arxiv:primary_category term="cs.LG" scheme="http://arxiv.org/schemas/atom"/>
+    <category term="cs.LG" scheme="http://arxiv.org/schemas/atom"/>
+  </entry>
+</feed>

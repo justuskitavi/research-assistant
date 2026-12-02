@@ -1,0 +1,68 @@
+# OAI-PMH repositories harvested into the local catalog.
+#
+# Every Kenyan endpoint below is a TODO. The URLs were deliberately left empty because
+# none have been verified. To enable a repository:
+#   1. Find the OAI-PMH base URL (DSpace: usually under /oai/request or /server/oai/request;
+#      EPrints: /cgi/oai2). Confirm it with:  python -m scripts.harvest identify <name>
+#      The response must be a valid <Identify> document.
+#   2. Check the repository's robots.txt and any usage policy. Contact the repository
+#      admin for large harvests.
+#   3. Fill in base_url, optionally set a `set`, then set enabled: true.
+#
+# Fields:
+#   name               unique short id; becomes the catalog source "oai:<name>"
+#   institution        canonical institution name (overrides dc:publisher)
+#   country_code       ISO 3166-1 alpha-2; drives local/international grouping
+#   base_url           OAI-PMH base URL (no query string)
+#   set                optional OAI set spec
+#   rate_limit_per_sec requests per second to this host (keep low for small servers)
+#   respect_robots     check robots.txt before each request (default true)
+#   enabled            only enabled repositories are harvested
+
+repositories:
+  - name: egerton
+    institution: Egerton University
+    country_code: KE
+    base_url: null  # TODO: look up and verify OAI-PMH endpoint
+    rate_limit_per_sec: 0.5
+    enabled: false
+
+  - name: uonbi
+    institution: University of Nairobi
+    country_code: KE
+    base_url: null  # TODO: look up and verify OAI-PMH endpoint
+    rate_limit_per_sec: 0.5
+    enabled: false
+
+  - name: kenyatta
+    institution: Kenyatta University
+    country_code: KE
+    base_url: null  # TODO: look up and verify OAI-PMH endpoint
+    rate_limit_per_sec: 0.5
+    enabled: false
+
+  - name: jkuat
+    institution: Jomo Kenyatta University of Agriculture and Technology
+    country_code: KE
+    base_url: null  # TODO: look up and verify OAI-PMH endpoint
+    rate_limit_per_sec: 0.5
+    enabled: false
+
+  - name: moi
+    institution: Moi University
+    country_code: KE
+    base_url: null  # TODO: look up and verify OAI-PMH endpoint
+    rate_limit_per_sec: 0.5
+    enabled: false
+
+  # African Journals Online (OJS). This endpoint answered Identify on 2026-12-02, but no
+  # official harvesting terms were found. Ask support@ajol.info before enabling.
+  # It covers journals from all of Africa, so country_code is left unset: records count
+  # as "international" unless another source (e.g. OpenAlex) supplies a country.
+  - name: ajol
+    institution: null
+    country_code: null
+    base_url: https://www.ajol.info/index.php/index/oai
+    rate_limit_per_sec: 0.5
+    enabled: false
+    notes: "Terms of use UNVERIFIED; see docs/EXTERNAL_APIS.md"

@@ -1,0 +1,15 @@
+# Canonical institution names and the aliases seen in metadata. Matching ignores case,
+# accents and punctuation. Add aliases here as you find them in harvested data.
+institutions:
+  - name: University of Nairobi
+    aliases: ["UoN", "UONBI", "Univ. of Nairobi", "Nairobi University", "University of Nairobi, Kenya"]
+  - name: Kenyatta University
+    aliases: ["Kenyatta Univ."]
+  - name: Egerton University
+    aliases: ["Egerton Univ.", "Egerton University, Njoro"]
+  - name: Jomo Kenyatta University of Agriculture and Technology
+    aliases: ["JKUAT", "Jomo Kenyatta University of Agriculture & Technology", "Jomo Kenyatta University"]
+  - name: Moi University
+    aliases: ["Moi Univ.", "Moi University, Eldoret"]
+  - name: Strathmore University
+    aliases: ["Strathmore Univ."]

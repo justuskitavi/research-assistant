@@ -1,0 +1,93 @@
+# Local development stack. `cp .env.example .env`, fill it in, then:
+#   docker compose up -d --build
+#   docker compose run --rm api python -m scripts.create_user you@example.org
+
+x-app: &app
+  build: .
+  env_file: .env
+  environment:
+    DATABASE_URL: postgresql+asyncpg://${APP_DB_USER:-ra_app}:${APP_DB_PASSWORD:-ra_app}@postgres:5432/research_assistant
+    REDIS_URL: redis://redis:6379/0
+    GROBID_URL: http://grobid:8070
+    STORAGE_DIR: /data/storage
+    HF_HOME: /data/hf
+  volumes:
+    - storage:/data/storage
+    - hf-cache:/data/hf
+  depends_on:
+    postgres: { condition: service_healthy }
+    redis: { condition: service_started }
+
+services:
+  postgres:
+    image: pgvector/pgvector:0.8.7-pg16
+    environment:
+      POSTGRES_USER: postgres
+      POSTGRES_PASSWORD: ${POSTGRES_PASSWORD:-postgres}
+      POSTGRES_DB: research_assistant
+      APP_DB_USER: ${APP_DB_USER:-ra_app}
+      APP_DB_PASSWORD: ${APP_DB_PASSWORD:-ra_app}
+    volumes:
+      - pgdata:/var/lib/postgresql/data
+      - ./docker/postgres/init.sh:/docker-entrypoint-initdb.d/10-init.sh:ro
+    ports: ["5432:5432"]
+    healthcheck:
+      test: ["CMD-SHELL", "pg_isready -U postgres -d research_assistant"]
+      interval: 5s
+      retries: 20
+
+  redis:
+    image: redis:7-alpine
+    ports: ["6379:6379"]
+
+  # CRF-only GROBID image (~0.5 GB). The "-full" image is 10-15 GB and wants a GPU.
+  grobid:
+    image: grobid/grobid:0.9.1-crf
+    init: true
+    ulimits:
+      core: 0
+    ports: ["8070:8070"]
+
+  migrate:
+    <<: *app
+    command: ["alembic", "upgrade", "head"]
+    restart: "no"
+
+  api:
+    <<: *app
+    command: ["uvicorn", "app.main:app", "--host", "0.0.0.0", "--port", "8000"]
+    ports: ["8000:8000"]
+    depends_on:
+      migrate: { condition: service_completed_successfully }
+      redis: { condition: service_started }
+
+  # Ingestion (parse / OCR / embed). Scale with --scale worker=N.
+  worker:
+    <<: *app
+    command: ["celery", "-A", "app.worker.celery_app", "worker", "-Q", "ingest",
+              "--concurrency", "2", "--loglevel", "INFO", "-n", "ingest@%h"]
+    depends_on:
+      migrate: { condition: service_completed_successfully }
+      redis: { condition: service_started }
+      grobid: { condition: service_started }
+
+  # Harvesting: single concurrency so per-host rate limits hold. Do not scale.
+  harvester:
+    <<: *app
+    command: ["celery", "-A", "app.worker.celery_app", "worker", "-Q", "harvest",
+              "--concurrency", "1", "--loglevel", "INFO", "-n", "harvest@%h"]
+    depends_on:
+      migrate: { condition: service_completed_successfully }
+      redis: { condition: service_started }
+
+  beat:
+    <<: *app
+    command: ["celery", "-A", "app.worker.celery_app", "beat", "--loglevel", "INFO",
+              "--schedule", "/tmp/celerybeat-schedule"]
+    depends_on:
+      redis: { condition: service_started }
+
+volumes:
+  pgdata:
+  storage:
+  hf-cache:

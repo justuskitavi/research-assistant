@@ -1,0 +1,35 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<TEI xmlns="http://www.tei-c.org/ns/1.0">
+  <teiHeader>
+    <fileDesc>
+      <titleStmt><title level="a" type="main">Rainfall Variability and Maize Yields</title></titleStmt>
+    </fileDesc>
+    <profileDesc>
+      <abstract>
+        <div><p><s coords="1,50,200,400,10">We study rainfall variability and maize yields in Kenya.</s></p></div>
+      </abstract>
+    </profileDesc>
+  </teiHeader>
+  <text>
+    <body>
+      <div>
+        <head n="1" coords="2,50,80,100,12">Introduction</head>
+        <p><s coords="2,50,100,400,10">Maize is a staple crop.</s><s coords="2,50,112,400,10">Rainfall is erratic.</s></p>
+      </div>
+      <div>
+        <head n="2" coords="3,50,80,100,12">Methods</head>
+        <p><s coords="3,50,700,400,10">We surveyed 400 households.</s><s coords="4,50,60,400,10">Yields were matched to rainfall.</s></p>
+      </div>
+    </body>
+    <back>
+      <div type="references">
+        <listBibl>
+          <biblStruct><analytic><title>Maize and rain</title><idno type="DOI">10.1234/MAIZE.2020.1</idno></analytic>
+            <note type="raw_reference">Kamau, J. (2020). Maize and rain. Journal X.</note></biblStruct>
+          <biblStruct><analytic><title>Seeds of change</title></analytic>
+            <note type="raw_reference">Otieno, P. (2019). Seeds of change. Agronomy Y.</note></biblStruct>
+        </listBibl>
+      </div>
+    </back>
+  </text>
+</TEI>
