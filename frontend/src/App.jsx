@@ -1,3 +1,4 @@
+import { useTheme, ThemeToggle } from "./components/theme";
 import { useState } from "react";
 import { api } from "./api";
 import Sidebar from "./components/Sidebar";
@@ -15,7 +16,7 @@ export default function App() {
   const [citation, setCitation] = useState(null);
   const [drawer, setDrawer] = useState(false);
   const [dragging, setDragging] = useState(false);
-
+  const [theme, toggleTheme] = useTheme();
   const patch = (id, p) => setSources((s) => s.map((x) => (x.id === id ? { ...x, ...p } : x)));
 
   const addSource = (item) => {
@@ -55,7 +56,9 @@ export default function App() {
     setDragging(false);
     if (e.dataTransfer.files.length) addFiles(e.dataTransfer.files);
   };
-
+  
+  const NEXT = { system: "light", light: "dark", dark: "system" };
+  const THEME_LABEL = { system: "Auto", light: "Light", dark: "Dark" };
   return (
     <div
       className="app"
@@ -78,6 +81,7 @@ export default function App() {
         <header className="top">
           <button className="ghost menu" onClick={() => setDrawer(true)}>Sources</button>
           <h1>Untitled notebook</h1>
+          <ThemeToggle theme={theme} onToggle={toggleTheme} />
         </header>
         {view === "search" ? (
           <SearchPanel
