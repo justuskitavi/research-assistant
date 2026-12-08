@@ -1,4 +1,4 @@
-import { useState } from "react";
+import { useEffect, useState } from "react";
 import { api } from "../api";
 
 function Group({ title, items, addedTitles, onAdd }) {
@@ -25,24 +25,38 @@ function Group({ title, items, addedTitles, onAdd }) {
   );
 }
 
-export default function SearchPanel({ addedTitles, onAdd, onClose }) {
-  const [q, setQ] = useState("");
+export default function SearchPanel({ addedTitles, onAdd, onClose, initialQuery }) {
+  const [q, setQ] = useState(initialQuery ?? "");
   const [res, setRes] = useState(null);
-  const [loading, setLoading] = useState(false);
+  const [loading, setLoading] = useState(Boolean(initialQuery));
   const [err, setErr] = useState(false);
 
-  const go = async () => {
+  const run = async (query) => {
     setLoading(true); setErr(false);
-    try { setRes(await api.search(q)); } catch { setErr(true); } finally { setLoading(false); }
+    try { setRes(await api.search(query)); } catch { setErr(true); } finally { setLoading(false); }
   };
+  const go = () => run(q);
+
+  // Arriving from the home page with a topic: show its results straight away.
+  // (`loading` already starts true in that case, so nothing to set before the request.)
+  useEffect(() => {
+    if (!initialQuery) return;
+    let stale = false;
+    api.search(initialQuery)
+      .then((r) => { if (!stale) setRes(r); })
+      .catch(() => { if (!stale) setErr(true); })
+      .finally(() => { if (!stale) setLoading(false); });
+    return () => { stale = true; };
+  }, [initialQuery]);
   const none = res && !res.local.length && !res.international.length;
+  const pending = res ? [...res.local, ...res.international].filter((p) => !addedTitles.includes(p.title)) : [];
 
   return (
     <div className="chat">
       <div className="col">
         <div className="search-h">
           <h2>Find papers</h2>
-          <button className="ghost" onClick={onClose}>Back to chat</button>
+          <button className="ghost" onClick={onClose}>Go to chat</button>
         </div>
         <div className="box">
           <input
@@ -61,6 +75,12 @@ export default function SearchPanel({ addedTitles, onAdd, onClose }) {
         {none && <div className="note" style={{ marginTop: 20 }}>No papers matched. Try a broader keyword.</div>}
         {res && !loading && (
           <>
+            {pending.length >= 2 && (
+              <div className="results-h">
+                <span className="m">{pending.length} papers not yet in your notebook</span>
+                <button className="outline" onClick={() => pending.forEach(onAdd)}>Add all ({pending.length})</button>
+              </div>
+            )}
             <Group title="Kenya and East Africa" items={res.local} addedTitles={addedTitles} onAdd={onAdd} />
             <Group title="International" items={res.international} addedTitles={addedTitles} onAdd={onAdd} />
           </>
