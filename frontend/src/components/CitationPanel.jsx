@@ -7,6 +7,10 @@ export default function CitationPanel({ citation, source, onClose }) {
     return () => window.removeEventListener("keydown", h);
   }, [onClose]);
 
+  const pages = citation.pages ? (/[–-]/.test(String(citation.pages)) ? `pages ${citation.pages}` : `page ${citation.pages}`) : null;
+  const where = [citation.section, pages].filter(Boolean).join(", ");
+  const cut = (citation.quote ?? "").length >= 300;
+
   return (
     <aside className="cite-panel" aria-label="Citation">
       <div className="side-h">
@@ -15,8 +19,13 @@ export default function CitationPanel({ citation, source, onClose }) {
       </div>
       <div className="cp-body">
         <div className="t">{source ? source.title : "Source removed"}</div>
-        <div className="m">{citation.section}, pages {citation.pages}</div>
-        <blockquote>{citation.quote}</blockquote>
+        {where && <div className="m">{where}</div>}
+        {citation.quote && (
+          <>
+            <div className="cp-label">Excerpt</div>
+            <blockquote>{citation.quote}{cut ? "…" : ""}</blockquote>
+          </>
+        )}
       </div>
     </aside>
   );

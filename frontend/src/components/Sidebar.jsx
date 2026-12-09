@@ -44,6 +44,8 @@ function SourceRow({ s, onToggle, onRemove, onRetry }) {
 export default function Sidebar({ sources, open, onClose, onFiles, onToggle, onRemove, onRetry, onSelectAll, onSearch, searching, collapsed, onCollapse }) {
   const input = useRef(null);
   const used = sources.filter((s) => s.on && s.status === "ready").length;
+  const pending = sources.some((s) => s.status === "queued" || s.status === "processing");
+  const failed = sources.some((s) => s.status === "failed");
   return (
     <aside className={`side ${open ? "open" : ""} ${collapsed ? "collapsed" : ""}`} aria-label="Sources">
       <div className="strip">
@@ -51,6 +53,14 @@ export default function Sidebar({ sources, open, onClose, onFiles, onToggle, onR
           <PanelLeftOpen size={16} aria-hidden="true" />
         </button>
         <span className="strip-count" aria-label={`${sources.length} sources`}>{sources.length}</span>
+        {(pending || failed) && (
+          <span
+            className={`strip-dot ${pending ? "busy" : "failed"}`}
+            role="img"
+            aria-label={pending ? "Some papers are still being read" : "Some papers failed"}
+            title={pending ? "Some papers are still being read" : "Some papers failed"}
+          />
+        )}
       </div>
       <div className="side-h">
         <h2>Sources</h2>
