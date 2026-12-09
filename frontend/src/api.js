@@ -129,7 +129,9 @@ export const api = {
   track(item, onUpdate) {
     setTimeout(() => onUpdate({ status: "processing" }), 700);
     setTimeout(() => {
-      if (/fail/i.test(item.title)) {
+      // Demo only: a paper FOUND in search whose title contains "fail" shows the publisher-login error.
+      // Files the student uploads never fail here, whatever they are called.
+      if (item.kind !== "yours" && /fail/i.test(item.title)) {
         onUpdate({ status: "failed", error: "The publisher requires a login to download this PDF.", landingUrl: "https://example.org/paper" });
       } else onUpdate({ status: "ready" });
     }, 2800);
