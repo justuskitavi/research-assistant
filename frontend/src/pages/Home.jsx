@@ -6,6 +6,7 @@ import NotebookCard from "../components/NotebookCard";
 import Toast from "../components/Toast";
 import { useDropZone } from "../hooks/useDropZone";
 import { fileToSource, skippedNotice, splitPdfs } from "../lib/files";
+import Brand from "../components/Brand";
 import { MAX_RECENT, PRODUCT_NAME } from "../config";
 
 const STEPS = [
@@ -101,7 +102,7 @@ export default function Home({ theme, onToggleTheme }) {
   return (
     <div className="home-page" {...dropProps}>
       <header className="top">
-        <h1>{PRODUCT_NAME}</h1>
+        <Brand />
         <ThemeToggle theme={theme} onToggle={onToggleTheme} />
       </header>
 

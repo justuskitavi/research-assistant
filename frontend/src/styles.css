@@ -107,7 +107,10 @@ a.ghost:hover{border-color:var(--acc)}
 .home-page{display:flex;flex-direction:column;height:100%}
 .home{flex:1;overflow:auto;padding:0 20px 48px}
 .home-col{max-width:720px;margin:0 auto}
-.home-title{font:600 32px/1.2 "Source Serif 4",Georgia,serif;text-align:center;margin:12vh 0 22px}
+.home-title{font:600 32px/1.2 "Source Serif 4",Georgia,serif;text-align:center;margin:12vh 0 8px}
+.home-sub{text-align:center;color:var(--mute);margin:0 auto 24px;max-width:46ch}
+.brand{display:flex;align-items:center;gap:10px}
+.brand .logo{flex:none}
 .or{display:flex;flex-wrap:wrap;gap:10px;align-items:center;justify-content:center;margin-top:16px;color:var(--mute);font-size:13px}
 .pill{border:1px solid var(--line);background:var(--panel);border-radius:999px;padding:6px 14px;font-size:13px}
 .pill:hover{border-color:var(--acc)}

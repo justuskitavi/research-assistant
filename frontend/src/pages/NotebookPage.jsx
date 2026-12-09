@@ -10,6 +10,7 @@ import CitationPanel from "../components/CitationPanel";
 import Toast from "../components/Toast";
 import { useDropZone } from "../hooks/useDropZone";
 import { fileToSource, skippedNotice, splitPdfs } from "../lib/files";
+import Brand from "../components/Brand";
 import { PRODUCT_NAME } from "../config";
 
 export default function NotebookPage(props) {
@@ -96,7 +97,7 @@ function Notebook({ id, theme, onToggleTheme }) {
     return (
       <div className="home-page">
         <header className="top">
-          <h1>{PRODUCT_NAME}</h1>
+          <Brand />
           <ThemeToggle theme={theme} onToggle={onToggleTheme} />
         </header>
         <main className="home">
@@ -136,7 +137,7 @@ function Notebook({ id, theme, onToggleTheme }) {
           <SearchPanel
             initialQuery={initial.query}
             addedTitles={sources.map((s) => s.title)}
-            onAdd={(p) => addSource({ title: p.title, meta: p.meta, kind: "found" })}
+            onAdd={(p) => addSource({ title: p.title, meta: p.meta, kind: "found", ingestref: p.ingestref })}
             onClose={() => setView("chat")}
           />
         ) : (
