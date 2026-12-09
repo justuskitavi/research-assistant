@@ -1,4 +1,5 @@
 import { useEffect, useState } from "react";
+import { ArrowRight } from "lucide-react";
 import { api } from "../api";
 
 function Group({ title, items, addedTitles, onAdd }) {
@@ -25,7 +26,7 @@ function Group({ title, items, addedTitles, onAdd }) {
   );
 }
 
-export default function SearchPanel({ addedTitles, onAdd, onClose, initialQuery }) {
+export default function SearchPanel({ addedTitles, addedCount = 0, onAdd, onClose, initialQuery }) {
   const [q, setQ] = useState(initialQuery ?? "");
   const [res, setRes] = useState(null);
   const [loading, setLoading] = useState(Boolean(initialQuery));
@@ -52,11 +53,14 @@ export default function SearchPanel({ addedTitles, onAdd, onClose, initialQuery 
   const pending = res ? [...res.local, ...res.international].filter((p) => !addedTitles.includes(p.title)) : [];
 
   return (
+    <>
     <div className="chat">
       <div className="col">
         <div className="search-h">
           <h2>Find papers</h2>
-          <button className="ghost" onClick={onClose}>Go to chat</button>
+          {addedCount === 0 && (
+            <button className="ghost closebtn" onClick={onClose}>Skip to chat<ArrowRight size={14} aria-hidden="true" /></button>
+          )}
         </div>
         <div className="box">
           <input
@@ -77,7 +81,7 @@ export default function SearchPanel({ addedTitles, onAdd, onClose, initialQuery 
           <>
             {pending.length >= 2 && (
               <div className="results-h">
-                <span className="m">{pending.length} papers not yet in your notebook</span>
+                <span className="m">{pending.length} papers not yet in this trail</span>
                 <button className="outline" onClick={() => pending.forEach(onAdd)}>Add all ({pending.length})</button>
               </div>
             )}
@@ -87,5 +91,14 @@ export default function SearchPanel({ addedTitles, onAdd, onClose, initialQuery 
         )}
       </div>
     </div>
+    {addedCount > 0 && (
+      <div className="addbar-wrap">
+        <div className="addbar">
+          <span>{addedCount} paper{addedCount === 1 ? "" : "s"} added</span>
+          <button className="send" onClick={onClose}>Ask questions</button>
+        </div>
+      </div>
+    )}
+    </>
   );
 }

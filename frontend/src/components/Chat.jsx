@@ -50,10 +50,10 @@ export default function Chat({ messages, busy, sources, onAsk, onCite, onSearch,
           {messages.length === 0 && (
             <div className="hello">
               <h2>What are you trying to understand?</h2>
-              <p>Answers come only from the sources you tick on the left, with a link back to each one.</p>
+              <p>{sources.length === 0 ? "Add a paper to get started. Answers come only from your sources, with a link back to each one." : "Answers come only from the sources you tick on the left, with a link back to each one."}</p>
               {sources.length === 0 ? (
                 <div className="sug">
-                  <button onClick={onSearch}>Find a paper</button>
+                  <button onClick={onSearch}>Find papers</button>
                   <label className="sugbtn">
                     Upload a PDF
                     <input type="file" accept=".pdf" hidden onChange={(e) => onFiles(e.target.files)} />

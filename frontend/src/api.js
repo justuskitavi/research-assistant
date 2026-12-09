@@ -55,7 +55,7 @@ const notebooks = {
     writeAll(all);
     return nb;
   },
-  async create({ title = "Untitled notebook", sources = [] } = {}) {
+  async create({ title = "Untitled trail", sources = [] } = {}) {
     const now = Date.now();
     const nb = { id: uid(), title, createdAt: now, openedAt: now, sources, messages: [] };
     writeAll([nb, ...readAll()]);

@@ -1,6 +1,6 @@
 import { useCallback, useEffect, useState } from "react";
 import { Link, useLocation, useParams } from "react-router-dom";
-import { ArrowLeft } from "lucide-react";
+import { House } from "lucide-react";
 import { api, uid } from "../api";
 import { ThemeToggle } from "../components/theme";
 import Sidebar from "../components/Sidebar";
@@ -49,6 +49,10 @@ function Notebook({ id, theme, onToggleTheme }) {
     });
     return () => { stale = true; };
   }, [id, patch]);
+
+  useEffect(() => {
+    document.title = title ? `${title} · ${PRODUCT_NAME}` : PRODUCT_NAME;
+  }, [title]);
 
   // Save on every change once loaded.
   useEffect(() => {
@@ -102,9 +106,9 @@ function Notebook({ id, theme, onToggleTheme }) {
         </header>
         <main className="home">
           <div className="home-col" style={{ textAlign: "center" }}>
-            <h2 className="home-title">This notebook isn’t here</h2>
+            <h2 className="home-title">This trail isn’t here</h2>
             <p className="m">It may have been deleted, or it was opened in a different browser.</p>
-            <Link className="ghost" to="/">Back to notebooks</Link>
+            <Link className="ghost" to="/">Back to home</Link>
           </div>
         </main>
       </div>
@@ -122,13 +126,14 @@ function Notebook({ id, theme, onToggleTheme }) {
         onRetry={retry}
         onSelectAll={setAll}
         onSearch={() => { setView("search"); setDrawer(false); }}
+        searching={view === "search"}
       />
       <main className="main">
         <header className="top">
           <button className="ghost menu" onClick={() => setDrawer(true)}>Sources</button>
-          <Link className="ghost back" to="/" aria-label="Back to notebooks">
-            <ArrowLeft size={14} aria-hidden="true" />
-            <span className="back-text">Notebooks</span>
+          <Link className="ghost back" to="/" aria-label="Back to home">
+            <House size={14} aria-hidden="true" />
+            <span className="back-text">Home</span>
           </Link>
           <h1>{title}</h1>
           <ThemeToggle theme={theme} onToggle={onToggleTheme} />
@@ -137,7 +142,8 @@ function Notebook({ id, theme, onToggleTheme }) {
           <SearchPanel
             initialQuery={initial.query}
             addedTitles={sources.map((s) => s.title)}
-            onAdd={(p) => addSource({ title: p.title, meta: p.meta, kind: "found", ingestref: p.ingestref })}
+            addedCount={sources.length}
+            onAdd={(p) => addSource({ title: p.title, meta: p.meta, kind: "found", ingestRef: p.ingestRef })}
             onClose={() => setView("chat")}
           />
         ) : (

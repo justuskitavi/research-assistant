@@ -151,3 +151,6 @@ a.ghost:hover{border-color:var(--acc)}
 }
 .home .send{white-space:nowrap}
 .results-h{display:flex;flex-wrap:wrap;justify-content:flex-end;align-items:center;gap:12px;margin-top:16px}
+.closebtn{display:inline-flex;align-items:center;gap:6px}
+.addbar-wrap{padding:10px 20px 16px;border-top:1px solid var(--line);background:var(--panel)}
+.addbar{max-width:720px;margin:0 auto;display:flex;align-items:center;justify-content:space-between;gap:12px}

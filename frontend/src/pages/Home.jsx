@@ -7,7 +7,7 @@ import Toast from "../components/Toast";
 import { useDropZone } from "../hooks/useDropZone";
 import { fileToSource, skippedNotice, splitPdfs } from "../lib/files";
 import Brand from "../components/Brand";
-import { MAX_RECENT, PRODUCT_NAME } from "../config";
+import { MAX_RECENT, PRODUCT_NAME, TAGLINE } from "../config";
 
 const STEPS = [
   ["Add papers", "Search for them, or drop your own PDFs."],
@@ -39,6 +39,8 @@ export default function Home({ theme, onToggleTheme }) {
     }
   }, []);
 
+  useEffect(() => { document.title = PRODUCT_NAME; }, []);
+
   useEffect(() => {
     api.notebooks.pruneEmpty().catch(() => {}).then(refresh);
   }, [refresh]);
@@ -54,7 +56,7 @@ export default function Home({ theme, onToggleTheme }) {
       open(await api.notebooks.create({ title: titleFromTopic(q) }), { view: "search", query: q });
     } catch {
       setBusy(false);
-      setToast({ message: "Couldn’t start the notebook. Please try again." });
+      setToast({ message: "Couldn’t start the trail. Please try again." });
     }
   };
 
@@ -73,12 +75,12 @@ export default function Home({ theme, onToggleTheme }) {
       });
       open(nb, { notice: skippedNotice(skipped) });
     } catch {
-      setToast({ message: "Couldn’t start the notebook. Please try again." });
+      setToast({ message: "Couldn’t start the trail. Please try again." });
     }
   };
 
   const startEmpty = async () => {
-    try { open(await api.notebooks.create()); } catch { setToast({ message: "Couldn’t create a notebook." }); }
+    try { open(await api.notebooks.create()); } catch { setToast({ message: "Couldn’t create a trail." }); }
   };
 
   const rename = async (id, title) => {
@@ -109,6 +111,7 @@ export default function Home({ theme, onToggleTheme }) {
       <main className="home">
         <div className="home-col">
           <h2 className="home-title">What are you researching today?</h2>
+          <p className="home-sub">{TAGLINE}</p>
 
           <form className="box" role="search" onSubmit={startFromTopic}>
             <input
@@ -136,11 +139,11 @@ export default function Home({ theme, onToggleTheme }) {
           </div>
 
           <section className="recent" aria-labelledby="recent-h">
-            {notebooks?.length !== 0 && <h3 id="recent-h">Recent notebooks</h3>}
+            {notebooks?.length !== 0 && <h3 id="recent-h">Recent trails</h3>}
 
             {loadError && (
               <div className="note">
-                Couldn’t load your notebooks. <button className="link" onClick={refresh}>Try again</button>
+                Couldn’t load your trails. <button className="link" onClick={refresh}>Try again</button>
               </div>
             )}
 
@@ -159,7 +162,7 @@ export default function Home({ theme, onToggleTheme }) {
             {!loadError && notebooks?.length > 0 && (
               <ul className="nbs">
                 <li className="nb new">
-                  <button type="button" onClick={startEmpty}>+ New notebook</button>
+                  <button type="button" onClick={startEmpty}>+ New trail</button>
                 </li>
                 {notebooks.slice(0, MAX_RECENT).map((nb) => (
                   <NotebookCard key={nb.id} nb={nb} onRename={rename} onDelete={remove} />
@@ -170,7 +173,7 @@ export default function Home({ theme, onToggleTheme }) {
         </div>
       </main>
 
-      {dragging && <div className="overlay">Drop PDFs to start a notebook</div>}
+      {dragging && <div className="overlay">Drop PDFs to start a trail</div>}
       <Toast toast={toast} onClose={closeToast} />
     </div>
   );
