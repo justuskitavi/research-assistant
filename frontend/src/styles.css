@@ -123,7 +123,7 @@ a.ghost:hover{border-color:var(--acc)}
 .nb-title::after{content:"";position:absolute;inset:0;border-radius:12px}
 .nb-title:focus-visible{outline:none}
 .nb:has(.nb-title:focus-visible){outline:2px solid var(--acc);outline-offset:2px}
-.clamp{display:-webkit-box;-webkit-line-clamp:3;-webkit-box-orient:vertical;overflow:hidden;overflow-wrap:anywhere}
+.clamp{display:-webkit-box;-webkit-line-clamp:3;line-clamp:3;-webkit-box-orient:vertical;overflow:hidden;overflow-wrap:anywhere}
 .nb-meta{margin-top:auto;padding-top:10px;color:var(--mute);font-size:12px}
 .nb-menu{position:absolute;top:8px;right:8px;z-index:2;border:0;background:none;color:var(--mute);border-radius:6px;padding:4px;display:grid}
 .nb-menu:hover{color:var(--ink);background:var(--user)}
@@ -154,3 +154,16 @@ a.ghost:hover{border-color:var(--acc)}
 .closebtn{display:inline-flex;align-items:center;gap:6px}
 .addbar-wrap{padding:10px 20px 16px;border-top:1px solid var(--line);background:var(--panel)}
 .addbar{max-width:720px;margin:0 auto;display:flex;align-items:center;justify-content:space-between;gap:12px}
+
+/* collapsible sources sidebar (desktop only; phones use the slide-in drawer) */
+.side{transition:width .2s}
+.strip{display:none}
+.collapse{display:inline-grid;place-items:center;padding:4px 6px}
+@media (min-width:821px){
+  .side.collapsed{width:52px}
+  .side.collapsed>*:not(.strip){display:none}
+  .side.collapsed .strip{display:flex;flex-direction:column;align-items:center;gap:10px;padding:14px 0}
+  .strip-btn{padding:6px 8px;display:grid;place-items:center}
+  .strip-count{font-size:12px;font-weight:600;min-width:22px;height:22px;border-radius:999px;background:var(--acc-soft);color:var(--acc);display:grid;place-items:center}
+}
+@media (max-width:820px){.collapse{display:none}}
