@@ -31,7 +31,7 @@ function SourceRow({ s, onToggle, onRemove, onRetry }) {
             {s.error}
             <div className="row">
               <button className="link" onClick={() => onRetry(s)}>Try again</button>
-              {s.landingUrl && <a className="link" href={s.landingUrl} target="_blank" rel="noreferrer">Open original page</a>}
+              {s.landingUrl && s.kind !== "yours" && <a className="link" href={s.landingUrl} target="_blank" rel="noreferrer">Open original page</a>}
             </div>
           </div>
         )}
