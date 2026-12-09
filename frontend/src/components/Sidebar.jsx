@@ -40,7 +40,7 @@ function SourceRow({ s, onToggle, onRemove, onRetry }) {
   );
 }
 
-export default function Sidebar({ sources, open, onClose, onFiles, onToggle, onRemove, onRetry, onSelectAll, onSearch }) {
+export default function Sidebar({ sources, open, onClose, onFiles, onToggle, onRemove, onRetry, onSelectAll, onSearch, searching }) {
   const input = useRef(null);
   const used = sources.filter((s) => s.on && s.status === "ready").length;
   return (
@@ -57,16 +57,18 @@ export default function Sidebar({ sources, open, onClose, onFiles, onToggle, onR
         </div>
         <input ref={input} type="file" accept=".pdf" multiple hidden onChange={(e) => { onFiles(e.target.files); e.target.value = ""; }} />
       </div>
-      <div className="tools">
-        <button className="ghost" onClick={onSearch}>Find papers</button>
-        {sources.length > 1 && (
-          <button className="ghost" onClick={() => onSelectAll(used < sources.length)}>
-            {used < sources.length ? "Select all" : "Clear all"}
-          </button>
-        )}
-      </div>
+      {(!searching || sources.length > 1) && (
+        <div className="tools">
+          {!searching && <button className="ghost" onClick={onSearch}>Find papers</button>}
+          {sources.length > 1 && (
+            <button className="ghost" onClick={() => onSelectAll(used < sources.length)}>
+              {used < sources.length ? "Select all" : "Clear all"}
+            </button>
+          )}
+        </div>
+      )}
       <ul className="list">
-        {sources.length === 0 && <li className="empty">No sources yet. Drop a paper or find one to start.</li>}
+        {sources.length === 0 && <li className="empty">No sources yet.</li>}
         {sources.map((s) => (
           <SourceRow key={s.id} s={s} onToggle={onToggle} onRemove={onRemove} onRetry={onRetry} />
         ))}

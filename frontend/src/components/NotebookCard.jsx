@@ -44,7 +44,7 @@ export default function NotebookCard({ nb, onRename, onDelete }) {
           autoFocus
           maxLength={80}
           value={draft}
-          aria-label="Notebook name"
+          aria-label="Trail name"
           onFocus={(e) => e.target.select()}
           onChange={(e) => setDraft(e.target.value)}
           onBlur={commit}
