@@ -28,6 +28,13 @@ function Notebook({ id, theme, onToggleTheme }) {
   const [view, setView] = useState(initial.view === "search" ? "search" : "chat"); // "chat" | "search"
   const [citation, setCitation] = useState(null);
   const [drawer, setDrawer] = useState(false);
+  const [collapsed, setCollapsed] = useState(() => {
+    try { return localStorage.getItem("ra.sidebar.collapsed") === "1"; } catch { return false; }
+  });
+  const collapse = (on) => {
+    setCollapsed(on);
+    try { localStorage.setItem("ra.sidebar.collapsed", on ? "1" : "0"); } catch { /* storage blocked */ }
+  };
   const [toast, setToast] = useState(initial.notice ? { message: initial.notice } : null);
   const closeToast = useCallback(() => setToast(null), []);
 
@@ -127,6 +134,8 @@ function Notebook({ id, theme, onToggleTheme }) {
         onSelectAll={setAll}
         onSearch={() => { setView("search"); setDrawer(false); }}
         searching={view === "search"}
+        collapsed={collapsed}
+        onCollapse={collapse}
       />
       <main className="main">
         <header className="top">

@@ -7,7 +7,7 @@ import Toast from "../components/Toast";
 import { useDropZone } from "../hooks/useDropZone";
 import { fileToSource, skippedNotice, splitPdfs } from "../lib/files";
 import Brand from "../components/Brand";
-import { MAX_RECENT, PRODUCT_NAME, TAGLINE } from "../config";
+import { MAX_RECENT, PRODUCT_NAME } from "../config";
 
 const STEPS = [
   ["Add papers", "Search for them, or drop your own PDFs."],
@@ -111,8 +111,6 @@ export default function Home({ theme, onToggleTheme }) {
       <main className="home">
         <div className="home-col">
           <h2 className="home-title">What are you researching today?</h2>
-          <p className="home-sub">{TAGLINE}</p>
-
           <form className="box" role="search" onSubmit={startFromTopic}>
             <input
               className="plain"

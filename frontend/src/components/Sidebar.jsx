@@ -1,4 +1,5 @@
 import { useRef } from "react";
+import { PanelLeftClose, PanelLeftOpen } from "lucide-react";
 
 const LABEL = { queued: "Waiting in queue…", processing: "Reading and indexing…" };
 
@@ -40,14 +41,23 @@ function SourceRow({ s, onToggle, onRemove, onRetry }) {
   );
 }
 
-export default function Sidebar({ sources, open, onClose, onFiles, onToggle, onRemove, onRetry, onSelectAll, onSearch, searching }) {
+export default function Sidebar({ sources, open, onClose, onFiles, onToggle, onRemove, onRetry, onSelectAll, onSearch, searching, collapsed, onCollapse }) {
   const input = useRef(null);
   const used = sources.filter((s) => s.on && s.status === "ready").length;
   return (
-    <aside className={`side ${open ? "open" : ""}`} aria-label="Sources">
+    <aside className={`side ${open ? "open" : ""} ${collapsed ? "collapsed" : ""}`} aria-label="Sources">
+      <div className="strip">
+        <button className="ghost strip-btn" onClick={() => onCollapse(false)} aria-label="Show sources" title="Show sources">
+          <PanelLeftOpen size={16} aria-hidden="true" />
+        </button>
+        <span className="strip-count" aria-label={`${sources.length} sources`}>{sources.length}</span>
+      </div>
       <div className="side-h">
         <h2>Sources</h2>
         <span className="count">{sources.length ? `${used} of ${sources.length} in use` : ""}</span>
+        <button className="ghost collapse" onClick={() => onCollapse(true)} aria-label="Hide sources" title="Hide sources">
+          <PanelLeftClose size={16} aria-hidden="true" />
+        </button>
         <button className="ghost close" onClick={onClose} aria-label="Close sources">×</button>
       </div>
       <div className="drop">
